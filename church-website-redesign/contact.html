@@ -225,7 +225,7 @@
             Fill in your details below. All prayer requests are held in strict Christian confidence.
           </p>
 
-          <form id="contact-page-form" class="church-form" action="https://formsubmit.co/coventryccog@gmail.com"
+          <form id="contact-page-form" class="church-form" action="https://formsubmit.co/cornerstonetamilchurchorg@gmail.com"
             method="POST">
             <input type="hidden" name="_subject" value="New Visitor Registration & Prayer Enquiry - Coventry CCOG">
             <input type="hidden" name="_captcha" value="false">
@@ -546,7 +546,7 @@
             _captcha: 'false'
           };
 
-          fetch('https://formsubmit.co/ajax/coventryccog@gmail.com', {
+          fetch('https://formsubmit.co/ajax/cornerstonetamilchurchorg@gmail.com', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -561,10 +561,10 @@
               submitBtn.innerHTML = originalBtnText;
             }
             if (data.success === 'true' || data.success === true) {
-              showFeedback('Praise the Lord! Your message has been sent successfully to coventryccog@gmail.com. Pastor Clint and our pastoral team will reach out to you shortly. God bless you!', false);
+              showFeedback('Praise the Lord! Your message has been sent successfully to cornerstonetamilchurchorg@gmail.com. Pastor Clint and our pastoral team will reach out to you shortly. God bless you!', false);
               form.reset();
             } else if (data.message && data.message.indexOf('Activation') !== -1) {
-              showFeedback('Activation Required: A one-time activation link was sent to coventryccog@gmail.com. Please open that email and click "Activate Form" to begin receiving visitor messages.', true);
+              showFeedback('Activation Required: A one-time activation link was sent to cornerstonetamilchurchorg@gmail.com. Please open that email and click "Activate Form" to begin receiving visitor messages.', true);
             } else {
               showFeedback('Notice: ' + (data.message || 'Unable to deliver message at this time. Please contact us via WhatsApp.'), true);
             }
