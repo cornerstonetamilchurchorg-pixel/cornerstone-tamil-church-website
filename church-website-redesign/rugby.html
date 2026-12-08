@@ -1157,10 +1157,7 @@
             Fill in your details below. Our pastoral team in Rugby will respond promptly.
           </p>
 
-          <form id="rugbyContactForm" action="https://formsubmit.co/cornerstonetamilchurchorg@gmail.com" method="POST" onsubmit="handleRugbyMessageSubmit(event)">
-            <input type="hidden" name="_subject" value="New Message from Rugby Church Website">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
+          <form id="rugbyContactForm" action="mailto:cornerstonetamilchurchorg@gmail.com" method="post" enctype="text/plain" onsubmit="handleRugbyMessageSubmit(event)">
             <div class="form-group" style="margin-bottom: 16px;">
               <label for="rugby-email" class="form-label">Your email <span class="req">*</span></label>
               <input type="email" id="rugby-email" name="email" required placeholder="name@email.com"
@@ -1450,103 +1447,31 @@
         submitBtn.innerHTML = 'Sending Message...';
       }
 
-      // Optional: paste a Web3Forms access key (https://web3forms.com) here to
-      // send messages independently of FormSubmit. Leave empty to use FormSubmit.
-      var WEB3FORMS_ACCESS_KEY = '';
+      // KEEP IT SIMPLE: open the visitor's email app with everything pre-filled,
+      // addressed to the church email. The visitor just presses Send.
       var CHURCH_EMAIL = 'cornerstonetamilchurchorg@gmail.com';
+      var subject = 'New Message from Rugby Church Website';
+      var bodyLines = [
+        'Name: ' + name,
+        'Email: ' + email,
+        'Phone / WhatsApp: ' + phone,
+        'Campus: Rugby Branch (15 Oliver Street, Rugby, CV21 2ET)',
+        '',
+        'Message / Prayer Details:',
+        message
+      ].join('\n');
 
-      var payload = {
-        name: name,
-        email: email,
-        phone: phone,
-        campus: 'Rugby Branch (15 Oliver Street, Rugby, CV21 2ET)',
-        message: message,
-        _subject: 'New Message from Rugby Church Website',
-        _template: 'table',
-        _captcha: 'false'
-      };
+      var mailto = 'mailto:' + CHURCH_EMAIL
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(bodyLines);
 
-      function postForm(url, body) {
-        return fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(body)
-        }).then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
-            if (!res.ok || !(data.success === true || data.success === 'true')) {
-              throw new Error((data && data.message) || ('HTTP ' + res.status));
-            }
-            return data;
-          });
-        });
+      window.location.href = mailto;
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
       }
-
-      function sendMessage(body) {
-        var attempts = [];
-        if (WEB3FORMS_ACCESS_KEY) {
-          attempts.push(function () {
-            var w = {};
-            for (var k in body) { w[k] = body[k]; }
-            w.access_key = WEB3FORMS_ACCESS_KEY;
-            w.subject = body._subject;
-            w.from_name = 'Cornerstone Tamil Church Website (Rugby)';
-            return postForm('https://api.web3forms.com/submit', w);
-          });
-        }
-        attempts.push(function () {
-          return postForm('https://formsubmit.co/ajax/' + CHURCH_EMAIL, body);
-        });
-        return attempts.reduce(function (p, fn) {
-          return p.catch(fn);
-        }, Promise.reject(new Error('no-provider')));
-      }
-
-      sendMessage(payload)
-      .then(function () {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnText;
-        }
-        showFeedback('Praise the Lord! Your message has been sent successfully to ' + CHURCH_EMAIL + '. Our pastoral team in Rugby will respond promptly. God bless you!', false);
-        form.reset();
-      })
-      .catch(function (err) {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnText;
-        }
-        if (err && err.message && err.message.indexOf('Activation') !== -1) {
-          showFeedback('Activation Required: A one-time activation link was sent to ' + CHURCH_EMAIL + '. Please open that email and click "Activate Form" to begin receiving visitor messages.', true);
-          return;
-        }
-        var bodyLines = [
-          'Name: ' + name,
-          'Email: ' + email,
-          'Phone / WhatsApp: ' + phone,
-          'Campus: Rugby Branch (15 Oliver Street, Rugby, CV21 2ET)',
-          'Message: ' + message
-        ].join('\n');
-        var mailto = 'mailto:' + CHURCH_EMAIL
-          + '?subject=' + encodeURIComponent('New Message from Rugby Church Website')
-          + '&body=' + encodeURIComponent(bodyLines);
-        if (feedback) {
-          feedback.innerHTML = 'Our automatic email service is temporarily unavailable. '
-            + '<a href="' + mailto + '" style="font-weight:700; text-decoration:underline;">Click here to send your details by email</a>, '
-            + 'or contact us on WhatsApp at <a href="https://wa.me/447429194746" style="font-weight:700; text-decoration:underline;">07429 194746</a>.';
-          feedback.style.display = 'block';
-          feedback.style.padding = '12px 16px';
-          feedback.style.borderRadius = 'var(--radius-sm)';
-          feedback.style.marginTop = '16px';
-          feedback.style.fontSize = '0.92rem';
-          feedback.style.lineHeight = '1.5';
-          feedback.style.background = '#FEF2F2';
-          feedback.style.color = '#B91C1C';
-          feedback.style.border = '1px solid #FECACA';
-        }
-      });
+      showFeedback('Your email app has been opened with your details addressed to ' + CHURCH_EMAIL + '. Please press Send in your email app to deliver your message.', false);
     }
   </script>
 
