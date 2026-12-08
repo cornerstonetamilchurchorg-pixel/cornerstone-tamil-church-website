@@ -245,8 +245,12 @@
             Fill in your details below. All prayer requests are held in strict Christian confidence.
           </p>
 
-          <form id="contact-page-form" class="church-form" action="mailto:cornerstonetamilchurchorg@gmail.com"
-            method="post" enctype="text/plain">
+          <form id="contact-page-form" class="church-form" action="https://formsubmit.co/cornerstonetamilchurchorg@gmail.com"
+            method="POST">
+            <input type="hidden" name="_subject" value="New Contact Us Enquiry – Cornerstone Tamil Church">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
             <div class="form-group">
               <label for="contact-name" class="form-label">Full Name <span class="req">*</span></label>
@@ -520,6 +524,7 @@
       if (form) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
+          if (form.dataset.submitting === '1') { return; }
 
           var name = getVal('contact-name');
           var email = getVal('contact-email');
@@ -550,37 +555,64 @@
           }
 
           var originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Message &rarr;';
+          form.dataset.submitting = '1';
           if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.innerHTML = 'Sending Message...';
           }
 
-          // KEEP IT SIMPLE: open the visitor's email app with everything pre-filled,
-          // addressed to the church email. The visitor just presses Send.
+          // SEND DETAILS AUTOMATICALLY TO THE CHURCH INBOX VIA FORMSUBMIT.
           var CHURCH_EMAIL = 'cornerstonetamilchurchorg@gmail.com';
-          var subject = 'New Visitor Registration & Prayer Enquiry - Coventry CCOG';
-          var bodyLines = [
-            'Name: ' + name,
-            'Email: ' + email,
-            'Phone / WhatsApp: ' + phone,
-            'Campus: ' + campus,
-            'Purpose: ' + purpose,
-            '',
-            'Message / Prayer Details:',
-            message
-          ].join('\n');
+          var payload = {
+            name: name,
+            email: email,
+            phone: phone,
+            campus: campus,
+            purpose: purpose,
+            message: message,
+            _subject: 'New Contact Us Enquiry – Cornerstone Tamil Church',
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: email
+          };
 
-          var mailto = 'mailto:' + CHURCH_EMAIL
-            + '?subject=' + encodeURIComponent(subject)
-            + '&body=' + encodeURIComponent(bodyLines);
-
-          window.location.href = mailto;
-
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnText;
-          }
-          showFeedback('Your email app has been opened with your details addressed to ' + CHURCH_EMAIL + '. Please press Send in your email app to deliver your message.', false);
+          fetch('https://formsubmit.co/ajax/' + CHURCH_EMAIL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              if (!res.ok) { throw new Error('HTTP ' + res.status); }
+              return data;
+            });
+          })
+          .then(function (data) {
+            form.dataset.submitting = '0';
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+            if (data.success === 'true' || data.success === true) {
+              showFeedback('Thank you! Your message has been submitted successfully.', false);
+              form.reset();
+            } else if (data.message && data.message.indexOf('Activation') !== -1) {
+              showFeedback('Almost there! FormSubmit has sent a one-time activation link to ' + CHURCH_EMAIL + '. Please open that email, click "Activate Form", then submit this form again.', true);
+            } else {
+              showFeedback('Sorry, your message could not be sent right now. Please try again in a moment, or contact us on WhatsApp at 07429 194746.', true);
+            }
+          })
+          .catch(function () {
+            form.dataset.submitting = '0';
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+            showFeedback('Sorry, your message could not be sent right now. Please try again in a moment, or contact us on WhatsApp at 07429 194746.', true);
+          });
         });
       }
     })();
