@@ -245,12 +245,10 @@
             Fill in your details below. All prayer requests are held in strict Christian confidence.
           </p>
 
-          <form id="contact-page-form" class="church-form" action="https://formsubmit.co/cornerstonetamilchurchorg@gmail.com"
-            method="POST">
-            <input type="hidden" name="_subject" value="New Contact Us Enquiry – Cornerstone Tamil Church">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <form id="contact-page-form" class="church-form">
+            <!-- Honeypot: real visitors never see or fill this. -->
+            <input type="text" id="contact-website" name="website" style="display:none" tabindex="-1"
+              autocomplete="off" aria-hidden="true">
 
             <div class="form-group">
               <label for="contact-name" class="form-label">Full Name <span class="req">*</span></label>
@@ -470,10 +468,24 @@
   <script src="js/ministry-carousel.js"></script>
   <script src="js/main.js"></script>
 
+  <!-- EmailJS Browser SDK (official) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
   <!-- Contact Form Email Submission Integration -->
   <script>
     (function () {
       'use strict';
+
+      // EmailJS configuration. The public key is meant to be public in the browser.
+      var EMAILJS_SERVICE_ID = 'service_v5c3mg8';
+      var EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'; // TODO: replace with the real Template ID from the EmailJS dashboard
+      var EMAILJS_PUBLIC_KEY = 'ZrnwxmJda8X6gAdNa';
+      var CHURCH_EMAIL = 'cornerstonetamilchurchorg@gmail.com';
+      var EMAILJS_READY = typeof window.emailjs !== 'undefined';
+
+      if (EMAILJS_READY) {
+        window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      }
 
       var form = document.getElementById('contact-page-form');
       var submitBtn = document.getElementById('contact-submit-btn');
@@ -554,6 +566,9 @@
             return;
           }
 
+          // Spam honeypot: if filled, pretend nothing happened.
+          if (getVal('contact-website')) { return; }
+
           var originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Message &rarr;';
           form.dataset.submitting = '1';
           if (submitBtn) {
@@ -561,58 +576,62 @@
             submitBtn.innerHTML = 'Sending Message...';
           }
 
-          // SEND DETAILS AUTOMATICALLY TO THE CHURCH INBOX VIA FORMSUBMIT.
-          var CHURCH_EMAIL = 'cornerstonetamilchurchorg@gmail.com';
-          var payload = {
+          // SEND ONE EMAIL TO THE CHURCH INBOX VIA EMAILJS.
+          var templateParams = {
+            to_email: CHURCH_EMAIL,
+            subject: 'New Contact Us Enquiry - Cornerstone Tamil Church',
+            from_name: name,
+            reply_to: email,
             name: name,
             email: email,
             phone: phone,
             campus: campus,
             purpose: purpose,
-            message: message,
-            _subject: 'New Contact Us Enquiry – Cornerstone Tamil Church',
-            _template: 'table',
-            _captcha: 'false',
-            _replyto: email
+            message: message
           };
 
-          fetch('https://formsubmit.co/ajax/' + CHURCH_EMAIL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          })
-          .then(function (res) {
-            return res.json().catch(function () { return {}; }).then(function (data) {
-              if (!res.ok) { throw new Error('HTTP ' + res.status); }
-              return data;
-            });
-          })
-          .then(function (data) {
+          if (!EMAILJS_READY) {
             form.dataset.submitting = '0';
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.innerHTML = originalBtnText;
             }
-            if (data.success === 'true' || data.success === true) {
-              showFeedback('Thank you! Your message has been submitted successfully.', false);
-              form.reset();
-            } else if (data.message && data.message.indexOf('Activation') !== -1) {
-              showFeedback('Almost there! FormSubmit has sent a one-time activation link to ' + CHURCH_EMAIL + '. Please open that email, click "Activate Form", then submit this form again.', true);
-            } else {
+            showFeedback('Sorry, the email service could not be loaded. Please check your internet connection and try again.', true);
+            return;
+          }
+
+          if (!EMAILJS_TEMPLATE_ID || EMAILJS_TEMPLATE_ID === 'YOUR_TEMPLATE_ID') {
+            form.dataset.submitting = '0';
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+            showFeedback('The email service is not fully configured yet. Please contact us on WhatsApp at 07429 194746.', true);
+            return;
+          }
+
+          window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+            .then(function (response) {
+              form.dataset.submitting = '0';
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+              }
+              if (response && (response.status === 200 || response.text === 'OK')) {
+                showFeedback('Thank you! Your message has been submitted successfully.', false);
+                form.reset();
+              } else {
+                showFeedback('Sorry, your message could not be sent right now. Please try again in a moment, or contact us on WhatsApp at 07429 194746.', true);
+              }
+            })
+            .catch(function () {
+              form.dataset.submitting = '0';
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+              }
               showFeedback('Sorry, your message could not be sent right now. Please try again in a moment, or contact us on WhatsApp at 07429 194746.', true);
-            }
-          })
-          .catch(function () {
-            form.dataset.submitting = '0';
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = originalBtnText;
-            }
-            showFeedback('Sorry, your message could not be sent right now. Please try again in a moment, or contact us on WhatsApp at 07429 194746.', true);
-          });
+            });
         });
       }
     })();
