@@ -14,7 +14,6 @@
     ],
     'womens-fellowship': [
       { src: 'assets/images/ministries/womens-fellowship-1.jpg', alt: 'Women\'s Fellowship Gathering and Spiritual Retreat', caption: 'WOMEN\'S FELLOWSHIP • Annual sisterhood gathering, retreat, and spiritual fellowship.' },
-      { src: 'assets/images/ministries/womens-fellowship-2.jpg', alt: 'Women\'s Fellowship Prayer and Sisterhood', caption: 'PRAYER & FORMATION • Fervent intercession and compassionate support.' },
       { src: 'assets/images/events/events-mothers-day-women.jpg', alt: 'Women\'s Fellowship Annual Celebration', caption: 'CELEBRATION • Mother\'s Day service and sisterhood fellowship.' }
     ],
     'youth-ministry': [
@@ -23,13 +22,11 @@
       { src: 'assets/images/ministries/youth-fellowship-3.jpg', alt: 'Youth Bible Study and Community Outreach', caption: 'BIBLE STUDY • Student fellowship and campus outreach across Coventry.' }
     ],
     'sunday-school': [
-      { src: 'assets/images/ministries/sunday-school.jpg', alt: 'Sunday School Children with Teachers and Certificates', caption: 'SUNDAY SCHOOL • Dedicated teachers and young children celebrating annual awards.' },
-      { src: 'assets/images/church/gallery-sunday-congregation.jpg', alt: 'Sunday School Children and Congregational Blessing', caption: 'CONGREGATIONAL BLESSING • Pastors and church blessing the next generation.' }
+      { src: 'assets/images/ministries/sunday-school.jpg', alt: 'Sunday School Children with Teachers and Certificates', caption: 'SUNDAY SCHOOL • Dedicated teachers and young children celebrating annual awards.' }
     ],
     'worship-media': [
       { src: 'assets/images/ministries/worship-media-2.jpg', alt: 'Cornerstone Sound and Media Production Team', caption: 'MEDIA & SOUND • Dedicated sound engineers at the Howard Street audio console.' },
-      { src: 'assets/images/ministries/worship-team-1.jpg', alt: 'Worship Team Leading Sunday Adoration', caption: 'WORSHIP ADORATION • Worship leaders guiding the congregation into God\'s presence.' },
-      { src: 'assets/images/church/gallery-worship-team.jpg', alt: 'Sanctuary Praise and Worship Ministry', caption: 'CHOIR & HYMNS • Passionate Tamil hymns and contemporary praise.' }
+      { src: 'assets/images/ministries/worship-team-1.jpg', alt: 'Worship Team Leading Sunday Adoration', caption: 'WORSHIP ADORATION • Worship leaders guiding the congregation into God\'s presence.' }
     ],
     'community-outreach': [
       { src: 'assets/images/ministries/outreach-1.jpg', alt: 'Church Outreach Care and Food Distribution', caption: 'COMMUNITY CARE • Distributing essential food care parcels across Coventry.' },

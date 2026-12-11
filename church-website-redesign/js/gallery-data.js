@@ -478,17 +478,6 @@
       "homeRow": null
     },
     {
-      "id": "service-moments-3",
-      "src": "assets/images/ppt/image71.png",
-      "alt": "Sunday Worship & Service Moment #17",
-      "title": "Sunday Worship & Service Moment #17",
-      "caption": "Believers united in praise and worship during Sunday service",
-      "category": "service-moments",
-      "categoryLabel": "Church Service Moments",
-      "isPoster": false,
-      "homeRow": null
-    },
-    {
       "id": "service-moments-4",
       "src": "assets/images/ppt/image56.jpeg",
       "alt": "Sunday Worship & Service Moment #2",
