@@ -107,7 +107,7 @@ church-website-redesign/
   - Intercessory Prayer & Healing (Fridays 7:30 PM)
   - Monthly Fasting & Fellowship (1st Saturday 10:00 AM)
 - **Leadership Profiles:**
-  - Senior Pastor: **Pastor Clint Pratheepan** (`07429 194746`)
+  - Pastor: **Pastor Clint Pratheepan** (`07429 194746`)
   - Branch Coordinator: **Bro. Sanjeev Vivek** (`+44 7447 913889`)
 - **Verified Addresses:**
   - Worship Hall: **15 Oliver Street, Rugby CV21 2ET**
